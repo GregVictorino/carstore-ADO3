@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Carstore</title>
+</head>
+<body>
+<h1>Área Administrativa</h1>
+
+<form th:action="@{/admin}" th:object="${carro}" method="post">
+    <label>Nome:</label>
+    <input type="text" th:field="*{nome}" />
+    <div th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+    <br>
+
+    <label>Marca:</label>
+    <input type="text" th:field="*{marca}" />
+    <div th:if="${#fields.hasErrors('marca')}" th:errors="*{marca}"></div>
+    <br>
+
+    <label>Preço:</label>
+    <input type="number" th:field="*{preco}" step="0.01" />
+    <div th:if="${#fields.hasErrors('preco')}" th:errors="*{preco}"></div>
+    <br>
+
+    <button type="submit">Salvar</button>
+</form>
+
+<h2>Lista de Carros</h2>
+<table border="1">
+    <tr>
+        <th>Nome</th>
+        <th>Marca</th>
+        <th>Preço</th>
+        <th>Ações</th>
+    </tr>
+    <tr th:each="c : ${carros}">
+        <td th:text="${c.nome}"></td>
+        <td th:text="${c.marca}"></td>
+        <td th:text="${c.preco}"></td>
+        <td>
+            <form th:action="@{|/admin/delete/${c.id}|}" method="post">
+                <button type="submit">Excluir</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p><a href="/">Voltar à página inicial</a></p>
+</body>
+</html>
